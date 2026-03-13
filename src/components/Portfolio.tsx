@@ -1,15 +1,19 @@
 import { useProjects } from "../hooks/useProjects";
+import { useContext } from "react";
+import { ThemeContext } from "./ThemeContext";
 
 export const PortfolioPage = () => {
   const { projects } = useProjects();
-
+  const context = useContext(ThemeContext);
   return (
-    <div className="min-h-screen bg-slate-900 p-8 text-white">
-      <div className="max-w-4xl mx-auto flex justify-center items-center flex-col py-10">
-        <h1 className="font-bold p-6 text-4xl text-white">
-          My Personal Portfolio
-        </h1>
-        <p className="font-thin text-white text-lg">
+    <div
+      className={`min-h-screen my-10 ${context?.theme === "dark" ? "bg-slate-900" : "bg-gray-200"} ${context?.theme === "dark" ? "text-white" : "text-black"}`}
+    >
+      <div
+        className={`max-w-4xl mx-auto flex justify-center items-center flex-col py-10 `}
+      >
+        <h1 className="font-bold p-6 text-4xl ">My Personal Portfolio</h1>
+        <p className="font-thin ">
           Hey there! I'm <span>Anurag Anil Naik</span> and I'm a
           <span> Full Stack Developer</span> dedicated to building
           high-performance web applications. Using React, TypeScript, and Vite,
@@ -22,7 +26,7 @@ export const PortfolioPage = () => {
         {projects.map((project) => (
           <div
             key={project.id}
-            className="p-6 bg-slate-800 border border-slate-700 rounded-2xl hover:border-emerald-500 transition-all duration-300 group shadow-xl"
+            className={`p-6 ${context?.theme === "dark" ? "bg-slate-800" : "bg-gray-200"} border border-slate-700 rounded-2xl hover:border-emerald-500 transition-all duration-300 group shadow-xl`}
           >
             <h3 className="text-2xl font-bold mb-4 group-hover:text-emerald-400 transition-colors">
               {project.title}
